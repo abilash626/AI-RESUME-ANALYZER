@@ -10,7 +10,7 @@ The application automatically extracts the resume content, identifies relevant s
 
 ## 🚀 Live Demo
 
-### 🔗 file:///C:/Users/Abilash/OneDrive/Desktop/AI-RESUME-ANALYSER/index.html
+### 🔗 [Open AI Resume Analyzer](https://abilash626.github.io/AI-RESUME-ANALYZER/)
 
 > Upload your resume and instantly check your skill match for your target job role.
 
