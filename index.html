@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Resume Analyzer</title>
+
+  <!-- Google Fonts: Inter (professional, clean) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- External stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="header">
+    <div class="header-content">
+      <h1 class="gradient-text">AI Resume Analyzer</h1>
+      <p class="subtitle">Upload your resume and discover your skill match</p>
+    </div>
+
+    <!-- Dark mode toggle -->
+    <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark mode">
+      <span class="theme-icon">🌙</span>
+    </button>
+  </header>
+
+  <!-- ===================== MAIN ===================== -->
+  <main class="container">
+
+    <!-- ===== Upload & Input Card ===== -->
+    <section class="card">
+      <h2 class="card-title">Upload Resume</h2>
+
+      <!-- Drag-and-drop upload area -->
+      <div id="dropZone" class="drop-zone">
+        <div class="drop-zone-icon">📄</div>
+        <p class="drop-zone-title">Upload Your Resume</p>
+        <p class="drop-zone-text">Drag & drop your resume here or browse files</p>
+        <p class="drop-zone-formats">Supports PDF, DOCX</p>
+        <!-- Hidden file input opened when zone is clicked -->
+        <input type="file" id="fileInput" accept=".pdf,.docx" hidden />
+      </div>
+
+      <!-- File info shown after a file is processed -->
+      <div id="fileInfo" class="file-info hidden">
+        <div class="file-info-row">
+          <span class="file-icon">✅</span>
+          <div class="file-details">
+            <p id="fileName" class="file-name"></p>
+            <p id="fileMeta" class="file-meta"></p>
+          </div>
+          <button id="removeFile" class="remove-btn" aria-label="Remove file">✕</button>
+        </div>
+      </div>
+
+      <!-- Upload error message -->
+      <p id="uploadError" class="upload-error hidden"></p>
+
+      <!-- Extracted text preview -->
+      <div id="previewSection" class="preview-section hidden">
+        <h3 class="preview-title">Extracted Resume Text</h3>
+        <div id="previewText" class="preview-text"></div>
+      </div>
+
+      <!-- Job role dropdown -->
+      <label for="jobRole" class="field-label">Select Target Job Role</label>
+      <select id="jobRole" class="job-select">
+        <option value="" disabled selected>-- Choose a job role --</option>
+        <option value="Data Analyst">Data Analyst</option>
+        <option value="AI Engineer">AI Engineer</option>
+        <option value="Web Developer">Web Developer</option>
+        <option value="Python Developer">Python Developer</option>
+        <option value="Business Analyst">Business Analyst</option>
+      </select>
+
+      <!-- Action buttons -->
+      <div class="button-group">
+        <button id="analyzeBtn" class="btn btn-primary">🔍 Analyze Resume</button>
+        <button id="demoBtn" class="btn btn-tertiary">Try Demo Resume</button>
+      </div>
+    </section>
+
+    <!-- ===== Results Card (hidden until analysis) ===== -->
+    <section id="resultsCard" class="card results-card hidden">
+
+      <!-- Circular progress + strength message -->
+      <div class="progress-section">
+        <div class="progress-circle" id="progressCircle">
+          <svg width="160" height="160" viewBox="0 0 160 160">
+            <!-- Background ring -->
+            <circle cx="80" cy="80" r="70" class="progress-ring-bg" />
+            <!-- Foreground (animated) ring -->
+            <circle
+              cx="80"
+              cy="80"
+              r="70"
+              class="progress-ring-fg"
+              id="progressRing"
+            />
+          </svg>
+          <div class="progress-text">
+            <span id="progressValue">0</span><span class="percent">%</span>
+          </div>
+        </div>
+
+        <div class="strength-box">
+          <h3 class="card-title">Skill Match</h3>
+          <p id="strengthMessage" class="strength-message">Awaiting analysis...</p>
+          <p id="matchSummary" class="match-summary"></p>
+        </div>
+      </div>
+
+      <!-- Matched Skills -->
+      <div class="skills-block">
+        <h3 class="block-title"><span class="dot dot-green"></span> Matched Skills</h3>
+        <div id="matchedSkills" class="badges"></div>
+      </div>
+
+      <!-- Missing Skills -->
+      <div class="skills-block">
+        <h3 class="block-title"><span class="dot dot-red"></span> Missing Skills</h3>
+        <div id="missingSkills" class="badges"></div>
+      </div>
+
+      <!-- Suggestions -->
+      <div class="skills-block">
+        <h3 class="block-title">💡 Suggestions</h3>
+        <ul id="suggestionsList" class="suggestions-list"></ul>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <p>AI Resume Analyzer | Built with HTML, CSS & JavaScript</p>
+  </footer>
+
+  <!-- ===== CDN Libraries ===== -->
+  <!-- PDF.js: extract text from PDF files -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <!-- Mammoth.js: extract text from DOCX files -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+
+  <!-- App script -->
+  <script src="script.js"></script>
+</body>
+</html>
